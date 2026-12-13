@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f7ef">
+    <meta name="description" content="Deteksi kategori sampah organik atau anorganik menggunakan kamera atau unggah gambar di Pilah AI.">
+    <title>Deteksi Sampah — Pilah AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="detection-body">
+    <header class="site-header detection-header">
+        <a class="brand" href="index.html" aria-label="Pilah AI, kembali ke beranda">
+            <span class="brand-mark" aria-hidden="true">P</span>
+            <span>Pilah<span class="brand-accent">AI</span></span>
+        </a>
+        <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Kembali ke beranda</a>
+        <span class="header-status"><i></i> DETEKSI GAMBAR</span>
+    </header>
+
+    <main class="detection-layout">
+        <section class="detection-intro">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> PILAH AI · DETEKSI</p>
+            <h1>Kenali sampahmu.<br><span class="text-highlight">Pilah lebih yakin.</span></h1>
+            <p>Ambil gambar dengan kamera atau pilih foto dari perangkat. AI akan membantu mengelompokkan sampah ke kategori organik atau anorganik.</p>
+            <div class="detection-points">
+                <div><span aria-hidden="true">✓</span> Hasil klasifikasi dalam satu langkah</div>
+                <div><span aria-hidden="true">✓</span> Gunakan kamera atau gambar tersimpan</div>
+            </div>
+            <aside class="detection-tip"><span aria-hidden="true">✦</span><p><strong>Tips foto yang baik</strong><br>Pastikan objek terlihat jelas, cukup terang, dan tidak tertutup benda lain.</p></aside>
+        </section>
+
+        <section id="prediction-main-container" class="detection-card" aria-labelledby="detection-title">
+            <div class="detection-card-heading">
+                <div><span class="card-kicker">MULAI DI SINI</span><h2 id="detection-title">Deteksi sampah</h2></div>
+                <span class="ai-badge"><span aria-hidden="true">✳</span> AI</span>
+            </div>
+            <p class="detection-card-description">Pilih metode yang paling nyaman untukmu.</p>
+
+            <div class="mode-switch" role="group" aria-label="Pilih metode deteksi">
+                <button id="toggleCameraModeButton" class="mode-button" type="button"><span aria-hidden="true">◉</span> Kamera</button>
+                <button id="toggleUploadModeButton" class="mode-button" type="button"><span aria-hidden="true">↑</span> Unggah foto</button>
+            </div>
+
+            <div id="cameraModeSection" class="mode-section hidden">
+                <div class="video-container">
+                    <video id="cameraFeed" autoplay playsinline class="hidden" aria-label="Pratinjau kamera"></video>
+                    <canvas id="captureCanvas" class="hidden" aria-label="Foto hasil jepretan"></canvas>
+                    <div id="noCameraMessage" class="no-camera-message hidden">
+                        <span class="empty-icon" aria-hidden="true">◉</span>
+                        <strong>Kamera belum tersedia</strong>
+                        <span>Izinkan akses kamera dan gunakan localhost atau HTTPS.</span>
+                    </div>
+                    <div class="camera-placeholder" aria-hidden="true"><span class="camera-placeholder-icon">◉</span><strong>Pratinjau kamera</strong><span>Tekan “Nyalakan kamera” untuk memulai</span></div>
+                    <span class="viewfinder viewfinder-tl"></span><span class="viewfinder viewfinder-tr"></span>
+                    <span class="viewfinder viewfinder-bl"></span><span class="viewfinder viewfinder-br"></span>
+                </div>
+                <div class="camera-actions">
+                    <button id="cameraToggleButton" class="button button-outline button-full" type="button">Nyalakan kamera</button>
+                    <button id="cameraSwitchButton" class="button button-outline button-full" type="button">Ganti kamera</button>
+                    <button id="captureButton" class="button button-dark button-full hidden" type="button">Ambil gambar &amp; deteksi <span aria-hidden="true">→</span></button>
+                    <button id="retakeButton" class="button button-outline button-full hidden" type="button">Ambil ulang</button>
+                </div>
+            </div>
+
+            <div id="uploadModeSection" class="mode-section hidden">
+                <div class="upload-zone">
+                    <span class="upload-icon" aria-hidden="true">↑</span>
+                    <label for="imageUpload">Pilih gambar dari perangkat</label>
+                    <p>Format gambar umum · pilih foto dengan objek yang jelas</p>
+                    <input type="file" id="imageUpload" accept="image/*">
+                    <canvas id="uploadedPreviewCanvas" class="preview-image hidden" aria-label="Pratinjau gambar yang dipilih"></canvas>
+                </div>
+                <button id="uploadButton" class="button button-dark button-full" type="button">Deteksi gambar <span aria-hidden="true">→</span></button>
+            </div>
+
+            <div id="resultArea" class="result-area" aria-live="polite">
+                <div class="result-heading"><span class="result-live-dot"></span><span>HASIL DETEKSI</span></div>
+                <p id="predictionText" class="prediction-text">Pilih metode untuk memulai</p>
+                <div id="loadingIndicator" class="loading-indicator hidden">
+                    <span class="loading-spinner" aria-hidden="true"></span>
+                    <span>Menganalisis gambar...</span>
+                </div>
+            </div>
+            <p class="result-note"><span aria-hidden="true">ⓘ</span> Hasil AI merupakan panduan awal. Periksa kembali kondisi barang dan aturan pemilahan setempat.</p>
+
+            <div id="messageBox" class="message-box-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="messageText">
+                <div class="message-box-content">
+                    <span class="message-alert-icon" aria-hidden="true">!</span>
+                    <p id="messageText" class="message-text"></p>
+                    <button id="messageBoxClose" class="button button-dark button-full" type="button">Mengerti</button>
+                </div>
+            </div>
+        </section>
+
+        <p class="detection-footer-note">Pilah AI membantu mengenali <strong>organik</strong> dan <strong>anorganik</strong> dari gambar.</p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.9.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.10/dist/tf-tflite.min.js"></script>
+    <script src="assets/js/main.js?v=20261009"></script>
+</body>
+</html>
